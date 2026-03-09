@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "device": "NVIDIA Jetson AGX Orin 64GB",
+    "memory_total_gb": 61.37,
+    "platform": "JetPack (L4T r36.4, tegra, aarch64)",
+    "docker_image": "narandill/vllm:0.17.0-r36.4.tegra-aarch64-cp312-cu129-24.04",
+    "vllm_version": "0.17.1",
+    "attention_backend": "FlashAttention v2",
+    "enforce_eager": true,
+    "cudagraph": false,
+    "date": "2026-03-09"
+  },
+  "benchmarks": [
+    {
+      "model": "Qwen/Qwen3.5-2B",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "quantization": null,
+      "dtype": "float16",
+      "max_model_len": 4096,
+      "gpu_memory_utilization": 0.7,
+      "prefix_caching": false,
+      "results": {
+        "ttft_avg_ms": 232.9,
+        "ttft_min_ms": 231.8,
+        "ttft_max_ms": 234.0,
+        "decode_tok_per_sec": 12.3,
+        "cold_start_ttft_ms": 44381
+      }
+    },
+    {
+      "model": "Qwen/Qwen3.5-9B",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "quantization": null,
+      "dtype": "float16",
+      "max_model_len": 2048,
+      "gpu_memory_utilization": 0.85,
+      "prefix_caching": false,
+      "results": {
+        "ttft_avg_ms": 310.4,
+        "ttft_min_ms": 304.6,
+        "ttft_max_ms": 314.0,
+        "decode_tok_per_sec": 8.5,
+        "cold_start_ttft_ms": 43944
+      }
+    },
+    {
+      "model": "Qwen/Qwen2.5-32B-Instruct-AWQ",
+      "architecture": "Qwen2ForCausalLM",
+      "quantization": "awq",
+      "dtype": "float16",
+      "max_model_len": 4096,
+      "gpu_memory_utilization": 0.85,
+      "prefix_caching": true,
+      "results": {
+        "ttft_avg_ms": 383.0,
+        "ttft_min_ms": 298.1,
+        "ttft_max_ms": 427.2,
+        "decode_tok_per_sec": 4.9,
+        "cold_start_ttft_ms": null
+      }
+    }
+  ]
+}
